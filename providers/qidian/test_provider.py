@@ -15,6 +15,10 @@ def _read(name: str) -> str:
 def test_identity():
     assert Qidian.__id__ == "qidian"
     assert Qidian().__name__ == "起点中文网"
+    limit_field = next(f for f in Qidian.settings_fields if f["key"] == "limit")
+    assert limit_field["type"] == "number"
+    assert limit_field["default"] == 10
+    assert "choices" not in limit_field
 
 
 def test_search_maps_results(requests_mock):
@@ -62,11 +66,28 @@ def test_direct_book_id_and_urls(requests_mock):
 
 def test_settings_limit_and_cover_size(requests_mock):
     requests_mock.get(SEARCH_URL, text=_read("search.html"))
-    provider_settings.set_values("qidian", {"limit": "1", "cover_size": "300"})
+    provider_settings.set_values("qidian", {"limit": 1, "cover_size": "300"})
     try:
         records = Qidian().search("诡秘之主")
         assert len(records) == 1
         assert records[0].cover == "https://bookcover.yuewen.com/qdbimg/349573/1010868264/300"
+
+        provider_settings.set_values("qidian", {"limit": 1.0})
+        assert len(Qidian().search("诡秘之主")) == 1
+
+        provider_settings.set_values("qidian", {"limit": 0})
+        assert Qidian()._get_limit() == 1
+        assert len(Qidian().search("诡秘之主")) == 1
+
+        provider_settings.set_values("qidian", {"limit": -3})
+        assert Qidian()._get_limit() == 1
+
+        provider_settings.set_values("qidian", {"limit": 99})
+        assert Qidian()._get_limit() == 20
+        assert len(Qidian().search("诡秘之主")) == 2
+
+        provider_settings.set_values("qidian", {"limit": True})
+        assert Qidian()._get_limit() == 10
     finally:
         provider_settings.set_values("qidian", {})
 

@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: CWA's Metadata class and test stand-ins
-        run: scripts/make_stub.sh /tmp/stub
+        run: sh scripts/make_stub.sh /tmp/stub
       - run: pip install requests lxml beautifulsoup4 python-dateutil html2text markdown2 flask-babel pycountry pytest requests-mock
       - name: Validate providers
         run: PYTHONPATH=/tmp/stub python scripts/build_index.py --check

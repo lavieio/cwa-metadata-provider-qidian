@@ -58,9 +58,10 @@ class Qidian(Metadata):
         {
             "key": "limit",
             "label": "每次搜索返回条数",
-            "type": "choice",
-            "choices": [["5", "5"], ["10", "10"], ["20", "20"]],
-            "default": "10",
+            "type": "number",
+            "default": 10,
+            "placeholder": "1-20",
+            "help": "可自定义填写 1 到 20 之间的整数（超出范围会自动限制在 1–20）。",
         },
         {
             "key": "cover_size",
@@ -92,8 +93,10 @@ class Qidian(Metadata):
 
     def _get_limit(self) -> int:
         raw = self.setting("limit")
+        if isinstance(raw, bool) or raw is None:
+            return 10
         try:
-            value = int(raw)
+            value = int(float(raw))
         except (TypeError, ValueError):
             value = 10
         return max(1, min(20, value))
