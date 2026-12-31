@@ -16,7 +16,7 @@
       "version": "1.0.0",
       "api_version": 1,
       "min_cwa": "5.0.0",
-      "url": "https://raw.githubusercontent.com/lavieio/cwa-metadata-provider-qidian/main/providers/qidian/provider.py",
+      "url": "https://raw.githubusercontent.com/lavieio/cwa-metadata-provider-qidian/224ecec24f61d08700c741011fd93a381a0374e1/providers/qidian/provider.py",
       "sha256": "b98a25f136d42d12df05c1b6495b9fc3e5c22fa7f4d683bb36410926e970bb54",
       "broken": false,
       "broken_reason": "",
