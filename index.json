@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "providers": [
+    {
+      "id": "qidian",
+      "name": "起点中文网",
+      "description": "Qidian Chinese web novel metadata: titles, authors, covers, descriptions, genres, status",
+      "languages": [
+        "zh"
+      ],
+      "regions": [
+        "CN"
+      ],
+      "author": "lavieio",
+      "homepage": "https://www.qidian.com",
+      "version": "1.0.0",
+      "api_version": 1,
+      "min_cwa": "5.0.0",
+      "url": "https://raw.githubusercontent.com/lavieio/cwa-metadata-provider-qidian/main/providers/qidian/provider.py",
+      "sha256": "2036470c5f12093f83486de4cbce19f3980c984ebfe2c27cd2b8773e06655c28",
+      "broken": false,
+      "broken_reason": "",
+      "retired": ""
+    }
+  ]
+}
